@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moebius</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#0d0f14;--panel:#13161d;--text:#e6e9f0;--muted:#9aa3b5;--line:#272c38;--accent:#7c83ff;--code:#0a0c10}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.72}article{width:min(780px,calc(100% - 40px));margin:0 auto;padding:72px 0 120px}.eyebrow{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero{margin-bottom:36px}.cover{width:100%;max-height:380px;object-fit:cover;border-radius:14px;margin-bottom:28px;border:1px solid var(--line)}h1{font-size:clamp(2.35rem,7vw,4.5rem);line-height:1.02;letter-spacing:-.055em;margin:.25em 0 .35em}h2{font-size:1.7rem;margin:2.4em 0 .6em;letter-spacing:-.025em}h3{font-size:1.15rem;margin:2em 0 .55em}p{margin:0 0 1.15em}code,pre{font-family:"JetBrains Mono",monospace}code{font-size:.88em;background:#1b1f29;padding:.14em .38em;border-radius:5px}pre{position:relative;margin:1.15em 0 1.35em;padding:18px 20px;background:var(--code);border:1px solid var(--line);border-radius:12px;color:#d7dae2;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem;overflow-x:auto}pre code{background:transparent;padding:0}.note,blockquote{margin:1.25em 0 1.65em;padding:15px 17px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;color:#cdd2df}figure{margin:1.5em 0}figure img,figure video{display:block;width:100%;max-width:100%;border-radius:12px;border:1px solid var(--line)}figcaption{margin-top:.55em;color:var(--muted);font-size:.82rem;text-align:center}ul,ol{padding-left:1.3em}li{margin:.35em 0}hr{border:0;border-top:1px solid var(--line);margin:3em 0}a{color:#9ca2ff}.tok-const{color:#f0bd75}.important-text{color:#ff8f8f;font-weight:700}@media(max-width:620px){article{width:min(100% - 28px,780px);padding-top:42px}pre{font-size:.76rem;padding:15px}}</style>
+</head>
+<body>
+<article>
+<header class="hero"><img class="cover" src="assets/cover.jpg" alt="Moebius cover"><div class="eyebrow">THM &middot; Hard &middot; Linux</div><h1>Moebius</h1></header>
+<pre><code>root in /home/yoinkas 
+❯ nmap -sC -sV -vv -T4 -p- 10.64.134.157
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-11-21 03:59 -0500
+NSE: Loaded 158 scripts for scanning.
+NSE: Script Pre-scanning.
+NSE: Starting runlevel 1 (of 3) scan.
+Initiating NSE at 03:59
+Completed NSE at 03:59, 0.00s elapsed
+NSE: Starting runlevel 2 (of 3) scan.
+Initiating NSE at 03:59
+Completed NSE at 03:59, 0.00s elapsed
+NSE: Starting runlevel 3 (of 3) scan.
+Initiating NSE at 03:59
+Completed NSE at 03:59, 0.00s elapsed
+Initiating Ping Scan at 03:59
+Scanning 10.64.134.157 [4 ports]
+Completed Ping Scan at 03:59, 0.05s elapsed (1 total hosts)
+Initiating Parallel DNS resolution of 1 host. at 03:59
+Completed Parallel DNS resolution of 1 host. at 03:59, 0.50s elapsed
+Initiating SYN Stealth Scan at 03:59
+Scanning 10.64.134.157 [65535 ports]
+Discovered open port 22/tcp on 10.64.134.157
+Discovered open port 80/tcp on 10.64.134.157
+Completed SYN Stealth Scan at 03:59, 15.78s elapsed (65535 total ports)
+Initiating Service scan at 03:59
+Scanning 2 services on 10.64.134.157
+Completed Service scan at 03:59, 6.08s elapsed (2 services on 1 host)
+NSE: Script scanning 10.64.134.157.
+NSE: Starting runlevel 1 (of 3) scan.
+Initiating NSE at 03:59
+Completed NSE at 03:59, 1.04s elapsed
+NSE: Starting runlevel 2 (of 3) scan.
+Initiating NSE at 03:59
+Completed NSE at 03:59, 0.13s elapsed
+NSE: Starting runlevel 3 (of 3) scan.
+Initiating NSE at 03:59
+Completed NSE at 03:59, 0.00s elapsed
+Nmap scan report for 10.64.134.157
+Host is up, received timestamp-reply ttl 62 (0.029s latency).
+Scanned at 2026-11-21 03:59:35 EST for 23s
+Not shown: 65533 closed tcp ports (reset)
+PORT   STATE SERVICE REASON         VERSION
+22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 (protocol 2.0)
+80/tcp open  http    syn-ack ttl 61 Apache httpd 2.4.62 ((Debian))
+|_http-server-header: Apache/2.4.62 (Debian)
+|_http-title: Image Grid
+| http-methods: 
+|_  Supported Methods: GET HEAD POST OPTIONS
+
+
+NSE: Script Post-scanning.
+NSE: Starting runlevel 1 (of 3) scan.
+Initiating NSE at 03:59
+Completed NSE at 03:59, 0.00s elapsed
+NSE: Starting runlevel 2 (of 3) scan.
+Initiating NSE at 03:59
+Completed NSE at 03:59, 0.00s elapsed
+NSE: Starting runlevel 3 (of 3) scan.
+Initiating NSE at 03:59
+Completed NSE at 03:59, 0.00s elapsed
+Read data files from: /usr/share/nmap
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 27.81 seconds
+           Raw packets sent: 65539 (2.884MB) | Rcvd: 65536 (2.621MB)</code></pre>
+
+<h2>Web enumeration</h2>
+<p>The image grid uses <code>album.php</code> with a <code>short_tag</code> parameter. The saved screenshots show the <code>smart</code> album and a MariaDB syntax error after testing a single quote in that parameter.</p>
+<figure><img src="assets/image-01.png" alt="Image grid showing the smart album and a QR code"><figcaption>Image grid with the smart album selected.</figcaption></figure>
+<figure><img src="assets/image-02.png" alt="MariaDB syntax error after a quote was entered in the album tag parameter"><figcaption>Single quote input triggers a MariaDB syntax error.</figcaption></figure>
+<p><strong>Progress:</strong> The saved notes end during initial SQL injection testing. They do not include the rest of the exploit chain, shell access, privilege escalation, or flags.</p>
+
+
+</article>
+</body>
+</html>

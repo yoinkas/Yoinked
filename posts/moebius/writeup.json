@@ -1,0 +1,60 @@
+{
+  "id": "note-mwqi63ez-2",
+  "title": "Moebius",
+  "createdAt": 1795271282891,
+  "updatedAt": 1795271545992,
+  "blocks": [
+    {
+      "id": "b-mwqi63ez-1",
+      "type": "box",
+      "html": "",
+      "box": {
+        "name": "Moebius",
+        "platform": "THM",
+        "difficulty": "Hard",
+        "os": "Linux",
+        "cover": "/writeups/moebius/assets/cover.jpg"
+      }
+    },
+    {
+      "id": "b-mwqi6awa-4",
+      "type": "code",
+      "src": "root in /home/yoinkas \n❯ nmap -sC -sV -vv -T4 -p- 10.64.134.157\nStarting Nmap 7.991 ( https://nmap.org ) at 2026-11-21 03:59 -0500\nNSE: Loaded 158 scripts for scanning.\nNSE: Script Pre-scanning.\nNSE: Starting runlevel 1 (of 3) scan.\nInitiating NSE at 03:59\nCompleted NSE at 03:59, 0.00s elapsed\nNSE: Starting runlevel 2 (of 3) scan.\nInitiating NSE at 03:59\nCompleted NSE at 03:59, 0.00s elapsed\nNSE: Starting runlevel 3 (of 3) scan.\nInitiating NSE at 03:59\nCompleted NSE at 03:59, 0.00s elapsed\nInitiating Ping Scan at 03:59\nScanning 10.64.134.157 [4 ports]\nCompleted Ping Scan at 03:59, 0.05s elapsed (1 total hosts)\nInitiating Parallel DNS resolution of 1 host. at 03:59\nCompleted Parallel DNS resolution of 1 host. at 03:59, 0.50s elapsed\nInitiating SYN Stealth Scan at 03:59\nScanning 10.64.134.157 [65535 ports]\nDiscovered open port 22/tcp on 10.64.134.157\nDiscovered open port 80/tcp on 10.64.134.157\nCompleted SYN Stealth Scan at 03:59, 15.78s elapsed (65535 total ports)\nInitiating Service scan at 03:59\nScanning 2 services on 10.64.134.157\nCompleted Service scan at 03:59, 6.08s elapsed (2 services on 1 host)\nNSE: Script scanning 10.64.134.157.\nNSE: Starting runlevel 1 (of 3) scan.\nInitiating NSE at 03:59\nCompleted NSE at 03:59, 1.04s elapsed\nNSE: Starting runlevel 2 (of 3) scan.\nInitiating NSE at 03:59\nCompleted NSE at 03:59, 0.13s elapsed\nNSE: Starting runlevel 3 (of 3) scan.\nInitiating NSE at 03:59\nCompleted NSE at 03:59, 0.00s elapsed\nNmap scan report for 10.64.134.157\nHost is up, received timestamp-reply ttl 62 (0.029s latency).\nScanned at 2026-11-21 03:59:35 EST for 23s\nNot shown: 65533 closed tcp ports (reset)\nPORT   STATE SERVICE REASON         VERSION\n22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 (protocol 2.0)\n80/tcp open  http    syn-ack ttl 61 Apache httpd 2.4.62 ((Debian))\n|_http-server-header: Apache/2.4.62 (Debian)\n|_http-title: Image Grid\n| http-methods: \n|_  Supported Methods: GET HEAD POST OPTIONS\n\n\nNSE: Script Post-scanning.\nNSE: Starting runlevel 1 (of 3) scan.\nInitiating NSE at 03:59\nCompleted NSE at 03:59, 0.00s elapsed\nNSE: Starting runlevel 2 (of 3) scan.\nInitiating NSE at 03:59\nCompleted NSE at 03:59, 0.00s elapsed\nNSE: Starting runlevel 3 (of 3) scan.\nInitiating NSE at 03:59\nCompleted NSE at 03:59, 0.00s elapsed\nRead data files from: /usr/share/nmap\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 1 IP address (1 host up) scanned in 27.81 seconds\n           Raw packets sent: 65539 (2.884MB) | Rcvd: 65536 (2.621MB)",
+      "html": "",
+      "lang": "bash",
+      "theme": "code",
+      "lines": false
+    },
+    {
+      "id": "b-mwqi7h8n-7",
+      "type": "text",
+      "html": ""
+    },
+    {
+      "id": "b-mwqibaba-17605b",
+      "type": "image",
+      "src": "/writeups/moebius/assets/image-01.png",
+      "caption": "Pasted 11/21/2026, 9:32:03 AM"
+    },
+    {
+      "id": "b-mwqi7kf7-xshqw1",
+      "type": "image",
+      "src": "/writeups/moebius/assets/image-02.png",
+      "caption": "Pasted 11/21/2026, 9:29:10 AM"
+    },
+    {
+      "id": "b-mwqi73xm-6",
+      "type": "code",
+      "src": "",
+      "html": "",
+      "lang": "bash",
+      "theme": "code",
+      "lines": false
+    },
+    {
+      "id": "b-mwqi7pzr-8",
+      "type": "text",
+      "html": ""
+    }
+  ]
+}
