@@ -23,6 +23,10 @@
   ],
   "rewrites": [
     {
+      "source": "/takeoff",
+      "destination": "/api/takeoff"
+    },
+    {
       "source": "/admin",
       "destination": "/api/admin"
     },

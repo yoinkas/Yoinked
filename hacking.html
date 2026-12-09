@@ -98,6 +98,23 @@
           <p class="box-filter-empty" id="box-filter-empty" hidden>No writeups match those filters.</p>
         </div>
         <div class="hacking-feature-grid" id="shared-box-cards" data-book-grid>
+<article class="card hacking-note-card hacking-feature-card" id="takeoff-writeup" data-platform="htb" data-difficulty="hard" data-os="linux">
+  <p class="eyebrow">Hack The Box &middot; Hard &middot; Linux</p>
+  <h3>Takeoff</h3>
+  <img class="hacking-feature-image" src="posts/takeoff/assets/cover.jpg" alt="Takeoff Hack The Box machine cover" />
+  <p>Completed. A ticket-rendering flaw led to SSTI, a foothold, and a path through workflow automation to root. The full write-up unlocks February 8, 2027.</p>
+  <details class="hacking-notes">
+    <summary class="btn ghost">Show Teaser</summary>
+    <div class="hacking-notes-body">
+      <p>I checked whether the ticket notes template could read a harmless system file:</p>
+      <pre><code>curl -s -X POST http://takeoff.htb/tickets/PKGRCD/notes \
+  -b cookies.txt \
+  --data-urlencode 'notes={{ .File "/etc/passwd" }}'</code></pre>
+      <p>The rendered ticket exposed local account entries, confirming that user-controlled notes were being evaluated by the server-side template.</p>
+    </div>
+  </details>
+  <a class="btn" href="/takeoff">Open Password-Protected Write-Up</a>
+</article>
 <article class="card hacking-note-card hacking-feature-card rabbit-writeup-card" id="rabbit-hole-writeup" data-platform="thm" data-difficulty="hard" data-os="linux">
   <p class="eyebrow">TryHackMe &middot; Hard &middot; Linux</p>
   <h3>Rabbit Hole</h3>
