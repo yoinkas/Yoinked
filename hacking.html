@@ -8,9 +8,10 @@
   <meta name="description" content="Hacking research, exploit notes, and offensive workflow writeups." />
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/book-cards.css" />
+  <link rel="stylesheet" href="assets/hacking-theme.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
 </head>
 <body class="page-hacking">
   <header class="site-header">
@@ -74,7 +75,7 @@
           </div>
           <div class="box-filter-selects" aria-label="Filter box writeups">
             <label class="box-name-search">Search
-              <input id="box-name-filter" type="search" placeholder="Box nameâ€¦" autocomplete="off" />
+              <input id="box-name-filter" type="search" placeholder="Box name..." autocomplete="off" />
             </label>
             <label>Platform
               <select id="box-platform-filter">
@@ -94,7 +95,7 @@
             <button class="btn" id="box-view-all" type="button" aria-pressed="false">All Boxes</button>
             <button class="btn ghost" id="box-filter-reset" type="button">Reset filters</button>
           </div>
-          <p class="box-rotation-note">The unfiltered selection rotates every four days and shows up to 12 boxes. Search or apply a filter to browse the full collection.</p>
+          <p class="box-rotation-note">The unfiltered selection rotates every day and shows up to 12 boxes. Search or apply a filter to browse the full collection.</p>
           <p class="box-filter-empty" id="box-filter-empty" hidden>No writeups match those filters.</p>
         </div>
         <div class="hacking-feature-grid" id="shared-box-cards" data-book-grid>

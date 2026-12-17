@@ -80,17 +80,66 @@
   const count = document.getElementById("box-filter-count");
   const empty = document.getElementById("box-filter-empty");
   const DEFAULT_LIMIT = 12;
-  const FOUR_DAYS_MS = 4 * 24 * 60 * 60 * 1000;
-  const rotation = Math.floor(Date.now() / FOUR_DAYS_MS);
+  const DAY_MS = 24 * 60 * 60 * 1000;
   let listView = false;
 
-  function rotationScore(card) {
-    const title = card.querySelector("h3")?.textContent.trim() || "";
-    let hash = rotation | 0;
-    for (let index = 0; index < title.length; index += 1) hash = Math.imul(hash ^ title.charCodeAt(index), 16777619);
+  function getLocalDayIndex(date) {
+    return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS);
+  }
+
+  function cardTitle(card) {
+    return card.querySelector("h3")?.textContent.trim() || "";
+  }
+
+  function rotationScore(card, cycleIndex) {
+    const title = `${cycleIndex}:${cardTitle(card)}`;
+    let hash = 2166136261;
+    for (let index = 0; index < title.length; index += 1) {
+      hash = Math.imul(hash ^ title.charCodeAt(index), 16777619);
+    }
     return hash >>> 0;
   }
-  const rotatingCards = cards.slice().sort((left, right) => rotationScore(left) - rotationScore(right));
+
+  function getCycleOrder(cycleIndex) {
+    return cards.slice().sort((left, right) => {
+      const score = rotationScore(left, cycleIndex) - rotationScore(right, cycleIndex);
+      return score || cardTitle(left).localeCompare(cardTitle(right));
+    });
+  }
+
+  const todayIndex = getLocalDayIndex(new Date());
+  const groupCount = Math.max(1, Math.ceil(cards.length / DEFAULT_LIMIT));
+
+  function getDayGroup(dayIndex) {
+    const cycleIndex = Math.floor(dayIndex / groupCount);
+    const groupIndex = ((dayIndex % groupCount) + groupCount) % groupCount;
+    return { cycleIndex, groupIndex, order: getCycleOrder(cycleIndex) };
+  }
+
+  // Each day shows the next disjoint group of up to 12 boxes. A new cycle
+  // reshuffles the full collection, and the first group is nudged if it
+  // would otherwise match the previous day's selection.
+  const todayGroup = getDayGroup(todayIndex);
+  const rotationOrder = todayGroup.order;
+  const dayStart = todayGroup.groupIndex * DEFAULT_LIMIT;
+  let featuredCards = rotationOrder.slice(dayStart, dayStart + DEFAULT_LIMIT);
+
+  if (groupCount > 1) {
+    const previousGroup = getDayGroup(todayIndex - 1);
+    const previousStart = previousGroup.groupIndex * DEFAULT_LIMIT;
+    const previousSelection = previousGroup.order.slice(previousStart, previousStart + DEFAULT_LIMIT);
+    const previousSet = new Set(previousSelection);
+    const sameAsYesterday =
+      featuredCards.length === previousSelection.length &&
+      featuredCards.every((card) => previousSet.has(card));
+
+    if (sameAsYesterday && todayGroup.groupIndex === 0 && rotationOrder.length > DEFAULT_LIMIT) {
+      [rotationOrder[0], rotationOrder[DEFAULT_LIMIT]] = [rotationOrder[DEFAULT_LIMIT], rotationOrder[0]];
+      featuredCards = rotationOrder.slice(0, DEFAULT_LIMIT);
+    }
+  }
+
+  const allowedByRotation = new Set(featuredCards);
 
   function applyFilters() {
     const filters = {
@@ -100,7 +149,6 @@
     };
     const query = nameFilter?.value.trim().toLowerCase() || "";
     const isBrowsing = listView || query || Object.values(filters).some((value) => value !== "all");
-    const allowedByRotation = new Set(rotatingCards.slice(0, DEFAULT_LIMIT));
     let visible = 0;
     cards.forEach((card) => {
       const title = card.querySelector("h3")?.textContent.toLowerCase() || "";
