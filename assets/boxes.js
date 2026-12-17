@@ -1,5 +1,6 @@
 (() => {
   const boxMetadata = {
+    "DarkTrust": { platform: "htb", difficulty: "medium", os: "windows" },
     "The Hollow Shell": { platform: "thm", difficulty: "medium", os: "linux" },
     "Jackpot": { platform: "thm", difficulty: "medium", os: "linux" },
     "Tony the Tiger": { platform: "thm", difficulty: "easy", os: "linux" },
