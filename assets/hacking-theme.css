@@ -745,6 +745,66 @@ body.page-hacking .hacking-feature-card[data-platform="thm"] .eyebrow::before {
   box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.12);
 }
 
+body.page-hacking .hacking-feature-card.has-box-meta .eyebrow { display: none; }
+
+body.page-hacking .box-card-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: stretch;
+  margin: 0 0 1px;
+  font-family: var(--mono);
+}
+
+body.page-hacking .box-card-meta > span {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(21, 26, 34, 0.09);
+  border-radius: 9px;
+  background: #f7f5ef;
+}
+
+body.page-hacking .box-card-meta small,
+body.page-hacking .box-list-meta small {
+  color: #68717a;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+body.page-hacking .box-card-meta strong {
+  color: #202a32;
+  font-size: 0.7rem;
+  line-height: 1.15;
+}
+
+body.page-hacking .box-card-meta .box-platform-badge {
+  grid-column: 1 / -1;
+  min-height: 52px;
+  padding-left: 12px;
+  border-left: 4px solid #147b49;
+  background: linear-gradient(110deg, rgba(20, 123, 73, 0.11), #f8f7f3 72%);
+}
+
+body.page-hacking .hacking-feature-card[data-platform="thm"] .box-platform-badge {
+  border-left-color: #d84731;
+  background: linear-gradient(110deg, rgba(216, 71, 49, 0.12), #f8f7f3 72%);
+}
+
+body.page-hacking .box-card-meta .box-platform-badge strong { font-size: 0.82rem; }
+body.page-hacking .box-card-meta .box-difficulty-badge { min-width: 86px; }
+body.page-hacking .box-card-meta .box-os-badge { min-width: 76px; }
+body.page-hacking .hacking-feature-card[data-difficulty="insane"] .box-difficulty-badge { background: #fff0ed; border-color: rgba(190, 45, 35, 0.28); }
+body.page-hacking .hacking-feature-card[data-difficulty="hard"] .box-difficulty-badge { background: #fff4e8; border-color: rgba(194, 105, 19, 0.25); }
+body.page-hacking .hacking-feature-card[data-difficulty="medium"] .box-difficulty-badge { background: #f7f3e7; }
+body.page-hacking .hacking-feature-card[data-difficulty="easy"] .box-difficulty-badge,
+body.page-hacking .hacking-feature-card[data-difficulty="very-easy"] .box-difficulty-badge { background: #edf6ed; }
+
 body.page-hacking .hacking-feature-card h3 {
   min-height: 2.7rem;
   font-size: 1.04rem;
@@ -809,6 +869,9 @@ body.page-hacking .hacking-feature-grid.box-list-view .hacking-feature-card h3 {
 }
 
 body.page-hacking .hacking-feature-grid.box-list-view .box-list-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   color: var(--ink-soft);
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -816,6 +879,8 @@ body.page-hacking .hacking-feature-grid.box-list-view .box-list-meta {
 }
 
 body.page-hacking .hacking-feature-grid.box-list-view .box-list-meta span {
+  display: grid;
+  gap: 3px;
   padding: 4px 9px;
   background: #f5f0e5;
   border: 1px solid rgba(21, 26, 34, 0.08);

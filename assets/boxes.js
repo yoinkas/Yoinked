@@ -1,6 +1,7 @@
 (() => {
   const boxMetadata = {
     "DarkTrust": { platform: "htb", difficulty: "medium", os: "windows" },
+    "Rubberstamp": { platform: "thm", difficulty: "medium", os: "windows" },
     "The Hollow Shell": { platform: "thm", difficulty: "medium", os: "linux" },
     "Jackpot": { platform: "thm", difficulty: "medium", os: "linux" },
     "Tony the Tiger": { platform: "thm", difficulty: "easy", os: "linux" },
@@ -61,13 +62,29 @@
     insane: "Insane",
     unknown: "Unspecified",
   };
+  const osLabels = { linux: "Linux", windows: "Windows", other: "Unspecified" };
   cards.forEach((card) => {
     const title = card.querySelector("h3")?.textContent.trim() || "";
-    const metadata = boxMetadata[title] || { platform: "other", difficulty: "unknown", os: "other" };
+    const eyebrow = card.querySelector(".eyebrow")?.textContent || "";
+    const inferredPlatform = /hack the box/i.test(eyebrow) ? "htb" : /tryhackme/i.test(eyebrow) ? "thm" : "other";
+    const known = boxMetadata[title] || {};
+    const metadata = {
+      platform: known.platform || card.dataset.platform || inferredPlatform,
+      difficulty: known.difficulty || card.dataset.difficulty || "unknown",
+      os: known.os || card.dataset.os || "other",
+    };
     Object.assign(card.dataset, metadata);
+    if (metadata.platform !== "other") {
+      card.classList.add("has-box-meta");
+      const badges = document.createElement("div");
+      badges.className = "box-card-meta";
+      badges.setAttribute("aria-label", `Platform: ${platformLabels[metadata.platform]}; difficulty: ${difficultyLabels[metadata.difficulty]}; operating system: ${osLabels[metadata.os]}`);
+      badges.innerHTML = `<span class="box-platform-badge"><small>Platform</small><strong>${platformLabels[metadata.platform]}</strong></span><span class="box-difficulty-badge"><small>Difficulty</small><strong>${difficultyLabels[metadata.difficulty]}</strong></span><span class="box-os-badge"><small>Operating system</small><strong>${osLabels[metadata.os]}</strong></span>`;
+      card.querySelector("h3")?.insertAdjacentElement("beforebegin", badges);
+    }
     const listMeta = document.createElement("p");
     listMeta.className = "box-list-meta";
-    listMeta.innerHTML = `<span>${platformLabels[metadata.platform] || "Other"}</span><span>${difficultyLabels[metadata.difficulty] || "Unspecified"}</span>`;
+    listMeta.innerHTML = `<span><small>Platform</small>${platformLabels[metadata.platform] || "Other"}</span><span><small>Difficulty</small>${difficultyLabels[metadata.difficulty] || "Unspecified"}</span><span><small>OS</small>${osLabels[metadata.os] || "Unspecified"}</span>`;
     card.querySelector("h3")?.insertAdjacentElement("afterend", listMeta);
   });
 

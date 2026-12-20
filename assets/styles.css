@@ -1332,6 +1332,7 @@ body.page-hacking a:hover {
 }
 .hacking-feature-grid.box-list-view .hacking-feature-image,
 .hacking-feature-grid.box-list-view .hacking-feature-card > .eyebrow,
+.hacking-feature-grid.box-list-view .hacking-feature-card > .box-card-meta,
 .hacking-feature-grid.box-list-view .hacking-feature-card > p:not(.eyebrow):not(.box-list-meta),
 .hacking-feature-grid.box-list-view .hacking-feature-card > details {
   display: none;
